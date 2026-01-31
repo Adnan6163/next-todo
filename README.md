@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📝 Next.js Todo Application (Admin & User)
 
-## Getting Started
+Welcome to the Next.js Todo Project! This is a simplified, beginner-friendly codebase designed to help you understand how a modern web app works.
 
-First, run the development server:
+## 🚀 Getting Started
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1.  **Install Dependencies**:
+    ```bash
+    npm install
+    ```
+2.  **Setup Database**:
+    - Ensure WAMP/XAMPP is running.
+    - Create a database named `my_todo`.
+    - Update your `.env` file with your database credentials.
+3.  **Run Development Server**:
+    ```bash
+    npm run dev
+    ```
+4.  **Open in Browser**: Visit [http://localhost:3000](http://localhost:3000)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🏗️ Architecture Overview
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. Authentication (Security)
+- **Middleware (`src/middleware.ts`)**: The gatekeeper. It checks if you're logged in before letting you see the Dashboard or Admin panel.
+- **JWT (JSON Web Tokens)**: A secure "digital ID card" stored in your browser cookies to keep you logged in.
 
-## Learn More
+### 2. Database (`src/lib/db.ts`)
+- We use **MySQL** with a **Connection Pool**. 
+- A Pool is like a group of open phone lines to the database, so we don't have to dial the number every single time. It's much faster!
 
-To learn more about Next.js, take a look at the following resources:
+### 3. API Routes (`src/app/api`)
+- These are the "waiters" of our app. The frontend (Customer) asks for data, the API (Waiter) gets it from the Database (Kitchen) and brings it back.
+- **Admin APIs**: Found in `/api/admin`, these allow managing users and site stats.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🛠️ Key Features for Beginners
 
-## Deploy on Vercel
+-   **Soft Deletion**: When you delete a user, they aren't gone forever! They are moved to a "Trash" (setting `deleted_at`) and can be restored.
+-   **User Blocking**: Admins can block users from logging in by setting `is_blocked` to `1`.
+-   **Responsive Design**: The app uses Tailwind CSS to look great on both mobile and desktop.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## ❓ How it works (Example: Login)
+
+1.  User enters email/password.
+2.  Frontend sends a `POST` request to `/api/auth/login`.
+3.  The API hashes the password and compares it with the database.
+4.  If it matches, it creates a JWT and saves it as a `Set-Cookie` in your browser.
+5.  The browser now sends this cookie with every request, allowing the Middleware to recognize you.
+
+Happy Coding! 🚀
